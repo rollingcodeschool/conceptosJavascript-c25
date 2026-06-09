@@ -2,7 +2,7 @@
 
 let numero1, numero2, resultado
 
-numero1 = parseInt(prompt('Ingresa el primer numero'))
+numero1 = Number(prompt('Ingresa el primer numero'))
 console.log(typeof(numero1))
 console.log(numero1)
 
