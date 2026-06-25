@@ -64,3 +64,30 @@ canciones.splice(4,1)  //este borra 1elemento desde la posicion 4
 // canciones.splice(3,2) //este borra 2 los elementos desde la posicion 3
 // canciones.splice(3) //este borra todos los elementos desde la posicion 3
 mostrarCanciones();
+
+//modificar un elemento del array
+canciones[3] = "DNA (More Than a Game) - Andrea Bocelli & David Guetta (2026)"
+mostrarCanciones();
+
+//otros metodos para trabajar con arrays
+canciones.push("Goals - LISA, Anitta & Rema (2026)",
+  "Echo - Daddy Yankee & Shenseea (2026)",
+  "Lighter - Jelly Roll & Carín León (2026)",
+  "Champions - IShowSpeed (2026)")
+  mostrarCanciones()
+
+  //find() buscar un elemento en el array
+  const wakaWaka = canciones.find((cancion)=> cancion === 'Waka Waka (This Time for Africa) - Shakira (Sudáfrica 2010)' )
+  const cancionNoExiste = canciones.find((cancion)=> cancion === '2018' )
+
+  console.log(wakaWaka)
+  console.log(cancionNoExiste)
+  console.log('Waka Waka (This Time for Africa) - Shakira (Sudáfrica 2010)'.includes('Waka') )
+  console.log('Waka Waka (This Time for Africa) - Shakira (Sudáfrica 2010)'.includes('waka') )
+
+  const cancionBuscada =  canciones.find((cancion)=> cancion.toLowerCase().includes('waka') )
+  console.log(cancionBuscada)
+
+  const canciones2026 = canciones.filter((item)=> item.includes('2026'))
+
+  console.log(canciones2026)
