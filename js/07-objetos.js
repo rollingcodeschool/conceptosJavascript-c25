@@ -26,3 +26,10 @@ datosObjeto += `<p>Duración: ${ cancion['duracion'] } </p>`
 
 pantalla.innerHTML += datosObjeto
 
+// recorrer todo el objeto
+datosObjeto += '<h3>Recorremos todo el objeto</h3>'
+for(let clave in cancion){
+    datosObjeto += `<p>${clave}: ${cancion[clave]}</p>`
+}
+
+pantalla.innerHTML += datosObjeto
