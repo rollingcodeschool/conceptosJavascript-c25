@@ -4,7 +4,9 @@
 const mostrarObjeto = ()=>{
 datosObjeto += '<h3>Recorremos todo el objeto</h3>'
 for(let clave in cancion){
-    datosObjeto += `<p>${clave}: ${cancion[clave]}</p>`
+    if(typeof cancion[clave] !== 'function'){
+        datosObjeto += `<p>${clave}: ${cancion[clave]}</p>`
+    }
 }
 
 pantalla.innerHTML += datosObjeto
@@ -18,8 +20,18 @@ const cancion = {
     artista: 'Shakira', 
     cantidadReproducciones: 2000,
     album: 'Sale el Sol',
-    anioPublicacion: 2010
+    anioPublicacion: 2010,
     //metodos
+    reproducir: function (){
+         console.log(this)
+        const texto = `<p>▶️ Comenzo la reproducción de la canción ${ this.nombre } </p>`
+        pantalla.innerHTML += texto
+    },
+    pausa: () =>{
+        console.log(this)
+        const texto = `<p>⏸️ Se pauso la reproducción de la canción </p>`
+        pantalla.innerHTML += texto
+    }
 }
 
 console.log(cancion)
@@ -47,3 +59,13 @@ mostrarObjeto()
 //modificar el valor de una propiedad
 cancion.publicado = false 
 mostrarObjeto()
+
+//borrar una propiedad del objeto
+delete cancion.anioPublicacion
+mostrarObjeto()
+
+//como se usan los métodos
+cancion.reproducir()
+cancion.pausa()
+
+console.log(this)
