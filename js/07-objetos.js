@@ -1,7 +1,15 @@
 //usuario
 //propiedades: nombre, mail, fecha nacimiento, provincia, contraseña, dni, direccion, contraseñaConfirmada: true
 //metodos: login, logout, cambiarContraseña, cambiarDirección
+const mostrarObjeto = ()=>{
+datosObjeto += '<h3>Recorremos todo el objeto</h3>'
+for(let clave in cancion){
+    datosObjeto += `<p>${clave}: ${cancion[clave]}</p>`
+}
 
+pantalla.innerHTML += datosObjeto
+
+}
 //notación literal
 const cancion = {
     //propiedades: clave: valor
@@ -27,9 +35,15 @@ datosObjeto += `<p>Duración: ${ cancion['duracion'] } </p>`
 pantalla.innerHTML += datosObjeto
 
 // recorrer todo el objeto
-datosObjeto += '<h3>Recorremos todo el objeto</h3>'
-for(let clave in cancion){
-    datosObjeto += `<p>${clave}: ${cancion[clave]}</p>`
-}
+mostrarObjeto()
 
-pantalla.innerHTML += datosObjeto
+console.log(cancion.hasOwnProperty('nombre'))
+console.log(cancion.hasOwnProperty('publicado'))
+
+//agregar propiedades o metodos al objeto existente
+cancion.publicado = true
+mostrarObjeto()
+
+//modificar el valor de una propiedad
+cancion.publicado = false 
+mostrarObjeto()
